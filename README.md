@@ -1,54 +1,43 @@
-💱 Forex Calculator
+# Forex Calculator
 
-A simple Java application that performs common forex trading calculations. This project was built to strengthen my Java programming skills while applying them to real-world forex trading concepts.
+A desktop calculator for forex traders, written in Java with Swing. It works out how big a position to open so that a losing trade costs only what you planned.
 
-🚀 Features
+<img src=".github/screenshot.png" alt="The calculator showing a lot size of 0.20" width="380">
 
-* Calculate position size
-* Calculate risk amount based on account balance
-* Calculate potential profit and loss
-* Supports customizable:
-    * Account balance
-    * Risk percentage
-    * Stop-loss (pips)
-    * Risk-to-reward ratio
+## What it does
 
-🛠️ Technologies Used
+- **Lot size** from your account balance, risk percentage and stop loss
+- **Profit or loss** from a lot size and a number of pips
+- Shows a message instead of failing when the input is not a number
 
-* Java
-* IntelliJ IDEA (or your preferred IDE)
-* Object-Oriented Programming (OOP)
+## The maths
 
-▶️ How to Run
+```text
+risk amount = balance × risk %
+lot size    = risk amount ÷ (stop loss in pips × 10)
+profit      = lot size × pips × 10
+```
 
-1. Clone the repository:
+For example, risking 1% of $10 000 with a 50-pip stop loss gives 0.20 lots.
 
-git clone https://github.com/yourusername/ForexCalculator.git
+It assumes a pip is worth $10 per standard lot, which holds for pairs quoted in US dollars such as EUR/USD. Other pairs need a different value.
 
-2. Open the project in your Java IDE.
-3. Compile and run the Main.java file.
+## Run it
 
-🎯 Purpose
+You need Java 11 or newer.
 
-This project was created to combine my passion for forex trading with software development. It demonstrates Java fundamentals while solving practical trading calculations.
+```bash
+git clone https://github.com/Owentech-beep/ForexGUIApp.git
+cd ForexGUIApp
+java src/ForexGUIApp.java
+```
 
-🔮 Future Improvements
+## Ideas for later
 
-* GUI using JavaFX or Swing
-* Live exchange rate integration
-* Lot size calculator
-* Pip value calculator
-* Trade journal integration
-* Currency pair selection
+Pip values per currency pair, live exchange rates and a trade journal.
 
-👨‍💻 Author
+Released under the MIT License. For learning only, not financial advice.
 
-Owen Makhuwila
+---
 
-Computer Science Student | Java Developer | Forex Trader
-
-I’m passionate about building software that solves real-world problems while continuously improving my programming and trading skills.
-
-📄 License
-
-This project is open source and available under the MIT License.
+Built by **[Owen Makhuwila](https://github.com/Owentech-beep)** · [Portfolio](https://owentech-official-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/owen-makhuwila-3772a5428/)
